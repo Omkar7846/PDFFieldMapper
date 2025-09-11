@@ -11,8 +11,8 @@ public class AnnotationResponse {
     private String fieldHeader;
     private String fieldType;
     private Integer page;
-    private String bbox;      // stored as JSON string (e.g. "[100,200,300,400]")
-    private String metadata;  // stored as JSON string (e.g. {"required":true})
+    private String bbox;     
+    private String metadata;  
 
     public AnnotationResponse() {
     }

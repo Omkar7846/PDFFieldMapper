@@ -9,5 +9,5 @@ import com.pdf.annotation.system.pdf.annotation.system.model.PdfAnnotation;
 
 @Repository
 public interface PdfAnnotationRepository extends JpaRepository<PdfAnnotation, Long> {
-    List<PdfAnnotation> findByProcessIdAndFormId(Long processId, Long formId);
+	List<PdfAnnotation> findByProcessIdAndFormId(Long processId, Long formId);
 }

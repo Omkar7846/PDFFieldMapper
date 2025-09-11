@@ -11,19 +11,17 @@ import org.springframework.web.multipart.MultipartFile;
 @RequestMapping("/api/pdf")
 public class PdfUploadController {
 
-    @Autowired
-    private PdfUploadService pdfUploadService;
+	@Autowired
+	private PdfUploadService pdfUploadService;
 
-    @PostMapping("/upload")
-    public ResponseEntity<?> uploadPdf(
-            @RequestParam("file") MultipartFile file,
-            @RequestParam("processId") Long processId,
-            @RequestParam("formId") Long formId) {
-        try {
-            PdfFile savedFile = pdfUploadService.savePdf(file, processId, formId);
-            return ResponseEntity.ok().body(savedFile);
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError().body("Error uploading PDF: " + e.getMessage());
-        }
-    }
+	@PostMapping("/upload")
+	public ResponseEntity<?> uploadPdf(@RequestParam("file") MultipartFile file,
+			@RequestParam("processId") Long processId, @RequestParam("formId") Long formId) {
+		try {
+			PdfFile savedFile = pdfUploadService.savePdf(file, processId, formId);
+			return ResponseEntity.ok().body(savedFile);
+		} catch (Exception e) {
+			return ResponseEntity.internalServerError().body("Error uploading PDF: " + e.getMessage());
+		}
+	}
 }

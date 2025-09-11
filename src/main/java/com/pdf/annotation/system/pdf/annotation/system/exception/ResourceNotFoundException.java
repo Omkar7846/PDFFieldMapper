@@ -2,9 +2,9 @@ package com.pdf.annotation.system.pdf.annotation.system.exception;
 
 public class ResourceNotFoundException extends RuntimeException {
 
-    private static final long serialVersionUID = 1L; // recommended for Serializable classes
+	private static final long serialVersionUID = 1L;
 
-    public ResourceNotFoundException(String message) {
-        super(message);
-    }
+	public ResourceNotFoundException(String message) {
+		super(message);
+	}
 }

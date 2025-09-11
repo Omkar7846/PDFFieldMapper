@@ -37,23 +37,19 @@ public class PdfUploadService {
     public PdfFile savePdf(MultipartFile file, Long processId, Long formId) throws IOException {
         if (file.isEmpty()) throw new IOException("Empty file");
 
-        // Create unique folder for this PDF
         String uniqueFolder = UUID.randomUUID().toString();
         Path pdfDir = rootUploadDir.resolve(uniqueFolder);
         Files.createDirectories(pdfDir);
 
-        // Save original PDF
         Path pdfPath = pdfDir.resolve(file.getOriginalFilename());
         Files.copy(file.getInputStream(), pdfPath, StandardCopyOption.REPLACE_EXISTING);
 
-        // Save DB record
         PdfFile pdfFile = new PdfFile();
         pdfFile.setFileName(file.getOriginalFilename());
         pdfFile.setFilePath(pdfDir.toString());
         pdfFile.setProcessId(processId);
         pdfFile.setFormId(formId);
 
-        // Convert PDF pages to images
         List<String> imagePaths = convertPdfToImages(pdfPath.toFile(), pdfDir);
         pdfFile.setImagePaths(imagePaths);
 
@@ -65,7 +61,7 @@ public class PdfUploadService {
         try (PDDocument document = PDDocument.load(pdfFile)) {
             PDFRenderer renderer = new PDFRenderer(document);
             for (int i = 0; i < document.getNumberOfPages(); i++) {
-                BufferedImage bim = renderer.renderImageWithDPI(i, 150); // 150 DPI
+                BufferedImage bim = renderer.renderImageWithDPI(i, 150); 
                 String imageName = "page_" + (i + 1) + ".png";
                 File outFile = destDir.resolve(imageName).toFile();
                 ImageIO.write(bim, "PNG", outFile);
